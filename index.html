@@ -1,84 +1,343 @@
 
-         <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Balance 🌈</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c63ff">
+<title>Mi Balance</title>
 
 <style>
+:root{
+  --p:#6c63ff;
+  --p2:#554bdf;
+  --bg:#f4f6fb;
+  --card:#fff;
+  --text:#263238;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --ok:#22a06b;
+  --warn:#e09b25;
+  --danger:#d94b4b;
+}
+
+*{
+  box-sizing:border-box;
+}
+
 body{
-  font-family:Arial,sans-serif;
   margin:0;
-  background:#f5f7fb;
-  color:#263238;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
+
 .container{
-  max-width:520px;
+  max-width:680px;
   margin:auto;
-  padding:18px;
+  padding:16px;
 }
-h1{margin-bottom:3px}
-.subtitle{color:#667085;margin-top:0}
+
 .card{
-  background:white;
-  border-radius:18px;
+  background:var(--card);
+  border-radius:20px;
   padding:18px;
   margin:14px 0;
-  box-shadow:0 3px 12px rgba(0,0,0,.07);
+  box-shadow:0 4px 18px rgba(30,40,70,.08);
 }
+
+h1{
+  margin:4px 0;
+  font-size:30px;
+}
+
+h2,h3{
+  margin:4px 0 14px;
+}
+
+.subtitle,
+.muted{
+  color:var(--muted);
+}
+
 .big{
-  font-size:36px;
-  font-weight:bold;
+  font-size:38px;
+  font-weight:800;
 }
-.grid{
+
+.row{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
-button{
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat{
+  background:#f7f7ff;
+  border-radius:14px;
+  padding:12px;
+  text-align:center;
+}
+
+.stat b{
+  display:block;
+  font-size:19px;
+  margin-top:4px;
+}
+
+label{
+  display:block;
+  font-weight:700;
+  margin:12px 0 5px;
+}
+
+input,
+select{
   width:100%;
   padding:13px;
-  border:0;
+  border:1px solid #d6d8df;
   border-radius:12px;
-  background:#6c63ff;
-  color:white;
   font-size:16px;
-  margin-top:8px;
+  background:#fff;
+  color:var(--text);
 }
-input,select{
+
+button{
   width:100%;
-  box-sizing:border-box;
-  padding:12px;
-  margin-top:8px;
-  border:1px solid #ddd;
-  border-radius:10px;
+  border:0;
+  border-radius:13px;
+  padding:13px;
+  background:var(--p);
+  color:#fff;
   font-size:16px;
+  font-weight:700;
+  margin-top:10px;
+  cursor:pointer;
 }
-.food{
-  padding:10px 0;
-  border-bottom:1px solid #eee;
+
+button:active{
+  background:var(--p2);
 }
-.small{font-size:13px;color:#777}
+
+button.secondary{
+  background:#eef0ff;
+  color:var(--p2);
+}
+
+button.danger{
+  background:#fff0f0;
+  color:var(--danger);
+  width:auto;
+  padding:7px 10px;
+  margin:0;
+}
+
 .progress{
-  height:14px;
-  background:#eee;
+  height:15px;
+  background:#e6e7ed;
   border-radius:20px;
   overflow:hidden;
-  margin-top:10px;
+  margin:12px 0;
 }
-.progressBar{
+
+.bar{
   height:100%;
-  background:#6c63ff;
-  width:0%;
+  width:0;
+  background:var(--p);
+  transition:width .25s;
 }
-.remove{
-  background:#eee;
-  color:#444;
-  padding:5px 8px;
-  width:auto;
-  float:right;
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.tab{
+  background:#eceef7;
+  color:#4b5563;
   margin:0;
+  padding:11px 6px;
+}
+
+.tab.active{
+  background:var(--p);
+  color:#fff;
+}
+
+.panel{
+  display:none;
+}
+
+.panel.active{
+  display:block;
+}
+
+.meal{
+  border-top:1px solid var(--line);
+  padding-top:13px;
+  margin-top:13px;
+}
+
+.meal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.meal-total{
+  font-weight:800;
+  color:var(--p2);
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding:11px 0;
+  border-bottom:1px solid #f0f1f4;
+}
+
+.item-info{
+  min-width:0;
+}
+
+.item-name{
+  font-weight:700;
+}
+
+.item-detail{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.empty{
+  padding:18px;
+  background:#f8f9fb;
+  border-radius:13px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.notice{
+  margin-top:10px;
+  padding:10px;
+  border-radius:10px;
+  background:#fff6dd;
+  color:#7a5411;
+  font-size:14px;
+  display:none;
+}
+
+.history-row{
+  display:grid;
+  grid-template-columns:92px 1fr 88px;
+  gap:8px;
+  align-items:center;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+
+.mini-progress{
+  height:8px;
+  background:#e7e8ee;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.mini-progress span{
+  display:block;
+  height:100%;
+  background:var(--p);
+}
+
+.summary-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.summary-box{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px;
+}
+
+.summary-box span{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.summary-box b{
+  display:block;
+  font-size:20px;
+  margin-top:4px;
+}
+
+.manual{
+  margin-top:18px;
+  border-top:1px solid var(--line);
+  padding-top:10px;
+}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:12px;
+}
+
+.date-nav{
+  display:grid;
+  grid-template-columns:48px 1fr 48px;
+  gap:8px;
+  align-items:center;
+}
+
+.date-nav button{
+  margin:0;
+  padding:10px;
+}
+
+.date-nav input{
+  text-align:center;
+}
+
+@media(max-width:430px){
+  .container{
+    padding:12px;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .row{
+    grid-template-columns:1fr;
+  }
+
+  .big{
+    font-size:34px;
+  }
+
+  .history-row{
+    grid-template-columns:78px 1fr 75px;
+  }
 }
 </style>
 </head>
@@ -88,173 +347,294 @@ input,select{
 <div class="container">
 
 <h1>Mi Balance 🌈</h1>
-<p class="subtitle">Un día a la vez.</p>
-
-<div class="card">
-<h3>🍩 Balance de hoy</h3>
-
-<div class="big"><span id="consumed">0</span> kcal</div>
-<div>consumidas</div>
-
-<div class="progress">
-<div id="progressBar" class="progressBar"></div>
-</div>
-
-<p>
-Meta: <strong><span id="goalDisplay">1600</span> kcal</strong><br>
-Te quedan: <strong><span id="remaining">1600</span> kcal</strong>
+<p class="subtitle">
+Tus comidas y calorías, un día a la vez.
 </p>
 
-<label>Mi meta diaria</label>
-<input id="goalInput" type="number" value="1600">
 
-<button onclick="saveGoal()">Guardar meta</button>
+<section class="card">
+
+<div class="date-nav">
+
+<button
+type="button"
+class="secondary"
+id="prevDay">
+‹
+</button>
+
+<input
+id="selectedDate"
+type="date"
+aria-label="Fecha seleccionada">
+
+<button
+type="button"
+class="secondary"
+id="nextDay">
+›
+</button>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h3>🍩 Balance diario</h3>
+
+<div class="big">
+<span id="dailyTotal">0</span> kcal
+</div>
+
+<div class="progress">
+<div
+class="bar"
+id="dailyBar">
+</div>
 </div>
 
 
-<div class="card">
+<div class="stats">
 
-<h3>🍎 Agregar comida</h3>
+<div class="stat">
+Meta
+<b>
+<span id="goalText">1600</span> kcal
+</b>
+</div>
 
-<select id="food">
 
-<option value="">Selecciona un alimento</option>
+<div class="stat">
+Restantes
+<b>
+<span id="remaining">1600</span> kcal
+</b>
+</div>
 
-<option value="72">Huevo - 1 unidad (72 kcal)</option>
-<option value="105">Banana - 1 mediana (105 kcal)</option>
-<option value="95">Manzana - 1 mediana (95 kcal)</option>
 
-<option value="80">Pan - 1 rebanada (80 kcal)</option>
-<option value="120">Tostada con queso (120 kcal)</option>
+<div class="stat">
+Comidas
+<b id="mealCount">0</b>
+</div>
 
-<option value="130">Arroz cocido - 100 g (130 kcal)</option>
-<option value="150">Pasta cocida - 100 g (150 kcal)</option>
+</div>
 
-<option value="165">Pechuga de pollo - 100 g (165 kcal)</option>
-<option value="200">Carne - 100 g (200 kcal)</option>
 
-<option value="116">Atún al natural - 100 g (116 kcal)</option>
-<option value="198">Atún en aceite - 100 g (198 kcal)</option>
+<label for="goalInput">
+Mi meta diaria
+</label>
 
-<option value="60">Leche - 100 ml (60 kcal)</option>
-<option value="60">Yogur natural - 100 g (60 kcal)</option>
 
-<option value="160">Palta / aguacate - 100 g (160 kcal)</option>
+<div class="row">
 
-<option value="884">Aceite - 100 g (884 kcal)</option>
+<input
+id="goalInput"
+type="number"
+min="500"
+max="10000"
+step="50"
+value="1600">
+
+<button
+type="button"
+id="saveGoal">
+Guardar meta
+</button>
+
+</div>
+
+</section>
+
+
+
+<section class="card">
+
+<h3>🍎 Agregar alimento</h3>
+
+
+<label for="mealSelect">
+¿En qué comida?
+</label>
+
+
+<select id="mealSelect">
+
+<option>
+Desayuno
+</option>
+
+<option>
+Almuerzo
+</option>
+
+<option>
+Merienda
+</option>
+
+<option>
+Cena
+</option>
+
+<option>
+Snack
+</option>
 
 </select>
 
 
-<input id="quantity"
+<label for="foodSelect">
+Alimento y porción
+</label>
+
+
+<select id="foodSelect">
+</select>
+
+
+<div
+id="selectedCalories"
+class="notice">
+</div>
+
+
+<label for="quantity">
+Cantidad
+</label>
+
+
+<input
+id="quantity"
 type="number"
 value="1"
-min="0.1"
-step="0.1"
-placeholder="Cantidad">
+min="0.25"
+max="50"
+step="0.25"
+inputmode="decimal">
 
 
-<button onclick="addFood()">
+<button
+type="button"
+id="addFood">
 + Agregar comida
 </button>
 
 
-<hr>
+<div
+id="message"
+class="notice"
+role="status"
+aria-live="polite">
+</div>
 
-<h4>¿No está en la lista?</h4>
 
-<input id="customName"
+
+<div class="manual">
+
+<h3>
+¿No está en la lista?
+</h3>
+
+
+<input
+id="customName"
 placeholder="Nombre del alimento">
 
-<input id="customCalories"
-type="number"
-placeholder="Calorías">
 
-<button onclick="addCustomFood()">
+<input
+id="customCalories"
+type="number"
+min="1"
+placeholder="Calorías por porción"
+inputmode="decimal">
+
+
+<button
+type="button"
+class="secondary"
+id="addCustom">
 Agregar alimento manual
 </button>
 
 </div>
 
+</section>
 
-<div class="card">
 
-<h3>Hoy comí</h3>
 
-<div id="foodList">
-Todavía no agregaste alimentos.
+<section class="card">
+
+<h3>
+🍽️ Totales por comida
+</h3>
+
+<div id="mealSections">
 </div>
 
-</div>
+</section>
 
 
-<div class="grid">
 
-<div class="card">
-<h3>💧 Agua</h3>
-<div><strong id="water">0</strong> / 2500 ml</div>
+<section class="card">
 
-<button onclick="addWater()">
-+250 ml
-</button>
-</div>
+<div class="tabs">
 
 
-<div class="card">
-
-<h3>🚶 Pasos</h3>
-
-<div><strong id="steps">0</strong></div>
-
-<button onclick="addSteps()">
-+500
+<button
+type="button"
+class="tab active"
+data-tab="daily">
+Diario
 </button>
 
-</div>
 
-
-<div class="card">
-
-<h3>🏋️ Gym</h3>
-
-<div><strong id="gym">0</strong> min</div>
-
-<button onclick="addGym()">
-+15 min
+<button
+type="button"
+class="tab"
+data-tab="weekly">
+Semanal
 </button>
 
-</div>
 
-
-<div class="card">
-
-<h3>⚖️ Peso</h3>
-
-<input id="weightInput"
-type="number"
-step=".1"
-placeholder="kg">
-
-<button onclick="saveWeight()">
-Guardar
+<button
+type="button"
+class="tab"
+data-tab="monthly">
+Mensual
 </button>
 
-<div id="weightDisplay"></div>
 
 </div>
 
+
+<div
+id="daily"
+class="panel active">
 </div>
 
 
-<div class="card">
+<div
+id="weekly"
+class="panel">
+</div>
 
-<h3>✨ Tu coach</h3>
 
-<p id="coach">
-¡Empezamos! Cada pequeño paso cuenta. 🌱
+<div
+id="monthly"
+class="panel">
+</div>
+
+
+</section>
+
+
+<p class="footer">
+Las calorías son estimaciones orientativas.
+Las recetas, marcas, cantidad de aceite
+y tamaño real de cada porción pueden
+cambiar el resultado.
 </p>
-
-</div>
 
 
 </div>
@@ -262,261 +642,1945 @@ Guardar
 
 <script>
 
-const today = new Date().toISOString().slice(0,10);
-const storageKey = "miBalance-" + today;
-
-let data = JSON.parse(localStorage.getItem(storageKey)) || {
-foods:[],
-water:0,
-steps:0,
-gym:0,
-weight:"",
-goal:1600
-};
+'use strict';
 
 
-function save(){
-localStorage.setItem(storageKey,JSON.stringify(data));
-render();
-}
+const FOODS = [
+
+['Pollo y carnes',
+'Pechuga de pollo, 100 g',
+165],
+
+['Pollo y carnes',
+'Pechuga de pollo, 250 g',
+413],
 
 
-function render(){
+['Pollo y carnes',
+'Carne roja magra, 100 g',
+200],
 
-let total = data.foods.reduce(
-(sum,item)=>sum + item.calories,
-0
+['Pollo y carnes',
+'Carne roja magra, 250 g',
+500],
+
+
+['Pollo y carnes',
+'Milanesa al horno, 1 mediana',
+300],
+
+['Pollo y carnes',
+'Milanesa frita, 1 mediana',
+420],
+
+
+
+['Pescado',
+'Pescado blanco al horno, 100 g',
+130],
+
+['Pescado',
+'Pescado blanco al horno, 250 g',
+325],
+
+
+['Pescado',
+'Salmón al horno, 100 g',
+208],
+
+['Pescado',
+'Salmón al horno, 250 g',
+520],
+
+
+['Pescado',
+'Atún al natural, 100 g',
+116],
+
+['Pescado',
+'Atún en aceite escurrido, 100 g',
+198],
+
+
+
+['Huevos y untables',
+'Huevo, 1 unidad',
+72],
+
+
+['Huevos y untables',
+'Hummus, 1 cucharada (15 g)',
+35],
+
+
+['Huevos y untables',
+'Hummus, porción (50 g)',
+120],
+
+
+
+['Verduras',
+'Ensalada mixta sin aderezo, 1 plato',
+70],
+
+
+['Verduras',
+'Repollo, 100 g',
+25],
+
+
+['Verduras',
+'Tomate mediano, 1 unidad',
+22],
+
+
+['Verduras',
+'Pepino mediano, 1 unidad',
+30],
+
+
+['Verduras',
+'Lechuga, 1 plato',
+15],
+
+
+['Verduras',
+'Acelga cocida, 1 taza',
+35],
+
+
+['Verduras',
+'Zanahoria entera mediana',
+25],
+
+
+['Verduras',
+'Zanahoria rallada, 1 taza',
+45],
+
+
+['Verduras',
+'Morrón crudo, media unidad',
+18],
+
+
+['Verduras',
+'Morrón al horno, media unidad sin aceite',
+22],
+
+
+['Verduras',
+'Calabaza hervida, 100 g',
+35],
+
+
+['Verduras',
+'Calabaza al horno, 100 g sin aceite',
+45],
+
+
+['Verduras',
+'Berenjena al horno, 100 g sin aceite',
+35],
+
+
+['Verduras',
+'Berenjena frita, 100 g',
+180],
+
+
+['Verduras',
+'Zapallito hervido, 100 g',
+20],
+
+
+['Verduras',
+'Zapallito salteado, 100 g',
+65],
+
+
+['Verduras',
+'Tortilla de acelga, cebolla y queso blanco, 1 porción',
+220],
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mi Balance 🌈</h1>
+<p class="subtitle">
+Tus comidas y calorías, un día a la vez.
+</p>
+
+
+<section class="card">
+
+<div class="date-nav">
+
+<button
+type="button"
+class="secondary"
+id="prevDay">
+‹
+</button>
+
+<input
+id="selectedDate"
+type="date"
+aria-label="Fecha seleccionada">
+
+<button
+type="button"
+class="secondary"
+id="nextDay">
+›
+</button>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h3>🍩 Balance diario</h3>
+
+<div class="big">
+<span id="dailyTotal">0</span> kcal
+</div>
+
+<div class="progress">
+<div
+class="bar"
+id="dailyBar">
+</div>
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+Meta
+<b>
+<span id="goalText">1600</span> kcal
+</b>
+</div>
+
+
+<div class="stat">
+Restantes
+<b>
+<span id="remaining">1600</span> kcal
+</b>
+</div>
+
+
+<div class="stat">
+Comidas
+<b id="mealCount">0</b>
+</div>
+
+</div>
+
+
+<label for="goalInput">
+Mi meta diaria
+</label>
+
+
+<div class="row">
+
+<input
+id="goalInput"
+type="number"
+min="500"
+max="10000"
+step="50"
+value="1600">
+
+<button
+type="button"
+id="saveGoal">
+Guardar meta
+</button>
+
+</div>
+
+</section>
+
+
+
+<section class="card">
+
+<h3>🍎 Agregar alimento</h3>
+
+
+<label for="mealSelect">
+¿En qué comida?
+</label>
+
+
+<select id="mealSelect">
+
+<option>
+Desayuno
+</option>
+
+<option>
+Almuerzo
+</option>
+
+<option>
+Merienda
+</option>
+
+<option>
+Cena
+</option>
+
+<option>
+Snack
+</option>
+
+</select>
+
+
+<label for="foodSelect">
+Alimento y porción
+</label>
+
+
+<select id="foodSelect">
+</select>
+
+
+<div
+id="selectedCalories"
+class="notice">
+</div>
+
+
+<label for="quantity">
+Cantidad
+</label>
+
+
+<input
+id="quantity"
+type="number"
+value="1"
+min="0.25"
+max="50"
+step="0.25"
+inputmode="decimal">
+
+
+<button
+type="button"
+id="addFood">
++ Agregar comida
+</button>
+
+
+<div
+id="message"
+class="notice"
+role="status"
+aria-live="polite">
+</div>
+
+
+
+<div class="manual">
+
+<h3>
+¿No está en la lista?
+</h3>
+
+
+<input
+id="customName"
+placeholder="Nombre del alimento">
+
+
+<input
+id="customCalories"
+type="number"
+min="1"
+placeholder="Calorías por porción"
+inputmode="decimal">
+
+
+<button
+type="button"
+class="secondary"
+id="addCustom">
+Agregar alimento manual
+</button>
+
+</div>
+
+</section>
+
+
+
+<section class="card">
+
+<h3>
+🍽️ Totales por comida
+</h3>
+
+<div id="mealSections">
+</div>
+
+</section>
+
+
+
+<section class="card">
+
+<div class="tabs">
+
+
+<button
+type="button"
+class="tab active"
+data-tab="daily">
+Diario
+</button>
+
+
+<button
+type="button"
+class="tab"
+data-tab="weekly">
+Semanal
+</button>
+
+
+<button
+type="button"
+class="tab"
+data-tab="monthly">
+Mensual
+</button>
+
+
+</div>
+
+
+<div
+id="daily"
+class="panel active">
+</div>
+
+
+<div
+id="weekly"
+class="panel">
+</div>
+
+
+<div
+id="monthly"
+class="panel">
+</div>
+
+
+</section>
+
+
+<p class="footer">
+Las calorías son estimaciones orientativas.
+Las recetas, marcas, cantidad de aceite
+y tamaño real de cada porción pueden
+cambiar el resultado.
+</p>
+
+
+</div>
+
+
+<script>
+
+'use strict';
+
+
+const FOODS = [
+
+['Pollo y carnes',
+'Pechuga de pollo, 100 g',
+165],
+
+['Pollo y carnes',
+'Pechuga de pollo, 250 g',
+413],
+
+
+['Pollo y carnes',
+'Carne roja magra, 100 g',
+200],
+
+['Pollo y carnes',
+'Carne roja magra, 250 g',
+500],
+
+
+['Pollo y carnes',
+'Milanesa al horno, 1 mediana',
+300],
+
+['Pollo y carnes',
+'Milanesa frita, 1 mediana',
+420],
+
+
+
+['Pescado',
+'Pescado blanco al horno, 100 g',
+130],
+
+['Pescado',
+'Pescado blanco al horno, 250 g',
+325],
+
+
+['Pescado',
+'Salmón al horno, 100 g',
+208],
+
+['Pescado',
+'Salmón al horno, 250 g',
+520],
+
+
+['Pescado',
+'Atún al natural, 100 g',
+116],
+
+['Pescado',
+'Atún en aceite escurrido, 100 g',
+198],
+
+
+
+['Huevos y untables',
+'Huevo, 1 unidad',
+72],
+
+
+['Huevos y untables',
+'Hummus, 1 cucharada (15 g)',
+35],
+
+
+['Huevos y untables',
+'Hummus, porción (50 g)',
+120],
+
+
+
+['Verduras',
+'Ensalada mixta sin aderezo, 1 plato',
+70],
+
+
+['Verduras',
+'Repollo, 100 g',
+25],
+
+
+['Verduras',
+'Tomate mediano, 1 unidad',
+22],
+
+
+['Verduras',
+'Pepino mediano, 1 unidad',
+30],
+
+
+['Verduras',
+'Lechuga, 1 plato',
+15],
+
+
+['Verduras',
+'Acelga cocida, 1 taza',
+35],
+
+
+['Verduras',
+'Zanahoria entera mediana',
+25],
+
+
+['Verduras',
+'Zanahoria rallada, 1 taza',
+45],
+
+
+['Verduras',
+'Morrón crudo, media unidad',
+18],
+
+
+['Verduras',
+'Morrón al horno, media unidad sin aceite',
+22],
+
+
+['Verduras',
+'Calabaza hervida, 100 g',
+35],
+
+
+['Verduras',
+'Calabaza al horno, 100 g sin aceite',
+45],
+
+
+['Verduras',
+'Berenjena al horno, 100 g sin aceite',
+35],
+
+
+['Verduras',
+'Berenjena frita, 100 g',
+180],
+
+
+['Verduras',
+'Zapallito hervido, 100 g',
+20],
+
+
+['Verduras',
+'Zapallito salteado, 100 g',
+65],
+
+
+['Verduras',
+'Tortilla de acelga, cebolla y queso blanco, 1 porción',
+220],
+
+['Papa y arroz',
+'Papa chica hervida',
+110],
+
+['Papa y arroz',
+'Papa grande hervida',
+240],
+
+['Papa y arroz',
+'Papa chica al horno sin aceite',
+130],
+
+['Papa y arroz',
+'Papa grande al horno sin aceite',
+280],
+
+['Papa y arroz',
+'Papas fritas, porción chica',
+310],
+
+['Papa y arroz',
+'Papas fritas, porción grande',
+520],
+
+['Papa y arroz',
+'Arroz cocido, 100 g',
+130],
+
+['Papa y arroz',
+'Arroz cocido, porción chica (150 g)',
+195],
+
+['Papa y arroz',
+'Arroz cocido, porción normal (200 g)',
+260],
+
+
+['Pan',
+'Pan, 1 rebanada',
+80],
+
+['Pan',
+'Pan pita chico, 1 unidad',
+165],
+
+['Pan',
+'Panecillo chico, 1 unidad',
+120],
+
+
+['Frutas',
+'Manzana chica',
+77],
+
+['Frutas',
+'Manzana grande',
+116],
+
+['Frutas',
+'Kiwi, 1 unidad',
+42],
+
+['Frutas',
+'Melón, 1 taza',
+60],
+
+['Frutas',
+'Mandarina chica',
+35],
+
+['Frutas',
+'Mandarina grande',
+60],
+
+['Frutas',
+'Banana mediana',
+105],
+
+
+['Frutos secos',
+'Nuez, 1 unidad',
+26],
+
+['Frutos secos',
+'Almendra, 1 unidad',
+7],
+
+
+['Postres',
+'Postre de chocolate 0% grasa, 1 pote',
+90],
+
+['Postres',
+'Gelatina light, 1 porción',
+10],
+
+['Postres',
+'Helado casero de frutilla con leche, vaso chico (aprox. 180 ml)',
+160],
+
+['Postres',
+'Helado casero de frutilla con leche, vaso grande (aprox. 300 ml)',
+270],
+
+
+['Bebidas',
+'Té con edulcorante, 1 taza',
+2],
+
+
+['Lácteos',
+'Queso blanco, 1 cucharada (20 g)',
+35],
+
+['Lácteos',
+'Yogur natural, 1 pote',
+100]
+
+];
+
+
+const MEALS = [
+'Desayuno',
+'Almuerzo',
+'Merienda',
+'Cena',
+'Snack'
+];
+
+
+const KEY = 'miBalance-v3';
+
+let db = loadDB();
+
+
+const $ = id =>
+document.getElementById(id);
+
+
+function localISO(date = new Date()){
+
+const d = new Date(date);
+
+d.setMinutes(
+d.getMinutes() - d.getTimezoneOffset()
 );
 
-document.getElementById("consumed").textContent =
-Math.round(total);
-
-document.getElementById("goalDisplay").textContent =
-data.goal;
-
-document.getElementById("goalInput").value =
-data.goal;
-
-let remaining = data.goal-total;
-
-document.getElementById("remaining").textContent =
-Math.max(0,Math.round(remaining));
-
-
-let percent =
-Math.min(100,(total/data.goal)*100);
-
-document.getElementById("progressBar").style.width =
-percent+"%";
-
-
-document.getElementById("water").textContent =
-data.water;
-
-document.getElementById("steps").textContent =
-data.steps;
-
-document.getElementById("gym").textContent =
-data.gym;
-
-document.getElementById("weightDisplay").textContent =
-data.weight ?
-"Último peso: "+data.weight+" kg" : "";
-
-
-let list=document.getElementById("foodList");
-
-if(data.foods.length===0){
-
-list.innerHTML =
-"Todavía no agregaste alimentos.";
-
-}else{
-
-list.innerHTML="";
-
-data.foods.forEach((item,index)=>{
-
-let div=document.createElement("div");
-
-div.className="food";
-
-div.innerHTML =
-"<strong>"+item.name+"</strong>"+
-"<button class='remove' onclick='removeFood("+index+")'>✕</button>"+
-"<br><span class='small'>"+
-Math.round(item.calories)+
-" kcal</span>";
-
-list.appendChild(div);
-
-});
+return d.toISOString().slice(0,10);
 
 }
 
 
-let coach=document.getElementById("coach");
+function loadDB(){
 
-if(total===0){
+try{
 
-coach.textContent =
-"¡Empezamos! Cada pequeño paso cuenta. 🌱";
+return JSON.parse(
+localStorage.getItem(KEY)
+) || {
+goal:1600,
+days:{}
+};
 
-}else if(total < data.goal*.7){
+}catch(e){
 
-coach.textContent =
-"Vas muy bien. Todavía tienes margen para completar tu día 💜";
-
-}else if(total <= data.goal){
-
-coach.textContent =
-"Estás cerca de tu objetivo de hoy. Sigue escuchando a tu cuerpo 🌿";
-
-}else{
-
-coach.textContent =
-"Superaste tu referencia diaria. No pasa nada: un día no define tu progreso. 🌈";
+return {
+goal:1600,
+days:{}
+};
 
 }
+
+}
+
+
+function saveDB(){
+
+localStorage.setItem(
+KEY,
+JSON.stringify(db)
+);
+
+}
+
+
+function dayData(date){
+
+if(!db.days[date]){
+
+db.days[date] = {
+foods:[]
+};
+
+}
+
+return db.days[date];
+
+}
+
+
+function total(items){
+
+return Math.round(
+items.reduce(
+(sum,item) =>
+sum + Number(item.calories || 0),
+0
+)
+);
+
+}
+
+
+function esc(text){
+
+return String(text).replace(
+/[&<>'"]/g,
+char => ({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+"'":'&#39;',
+'"':'&quot;'
+}[char])
+);
+
+}
+
+
+function fmtDate(iso){
+
+return new Date(
+iso + 'T12:00:00'
+).toLocaleDateString(
+'es-ES',
+{
+day:'2-digit',
+month:'2-digit'
+}
+);
+
+}
+
+
+function initFoods(){
+
+const select =
+$('foodSelect');
+
+let group = '';
+
+FOODS.forEach(
+(food,index) => {
+
+if(food[0] !== group){
+
+group = food[0];
+
+const optgroup =
+document.createElement('optgroup');
+
+optgroup.label =
+group;
+
+select.appendChild(
+optgroup
+);
+
+}
+
+const option =
+document.createElement('option');
+
+option.value =
+index;
+
+option.textContent =
+food[1] +
+' (' +
+food[2] +
+' kcal)';
+
+select.lastElementChild.appendChild(
+option
+);
+
+}
+);
+
+}
+
+
+function showMessage(
+text,
+error = false
+){
+
+const message =
+$('message');
+
+message.textContent =
+text;
+
+message.style.display =
+'block';
+
+message.style.background =
+error
+? '#fff0f0'
+: '#eaf8f1';
+
+message.style.color =
+error
+? '#9b2c2c'
+: '#176b48';
+
+setTimeout(
+() => {
+message.style.display =
+'none';
+},
+2600
+);
+
+}
+
+
+function selectedDate(){
+
+return $('selectedDate').value
+|| localISO();
+
+}
+
+
+function updateFoodPreview(){
+
+const food =
+FOODS[
+Number(
+$('foodSelect').value
+)
+];
+
+const quantity =
+Number(
+$('quantity').value
+);
+
+const box =
+$('selectedCalories');
+
+
+if(
+!food ||
+!Number.isFinite(quantity) ||
+quantity <= 0
+){
+
+box.style.display =
+'none';
+
+return;
+
+}
+
+
+const calories =
+Math.round(
+food[2] * quantity
+);
+
+
+box.textContent =
+food[1]
++ ' × '
++ quantity
++ ' = '
++ calories
++ ' kcal';
+
+box.style.display =
+'block';
 
 }
 
 
 function addFood(){
 
-let select =
-document.getElementById("food");
+const food =
+FOODS[
+Number(
+$('foodSelect').value
+)
+];
 
-let quantity =
-parseFloat(
-document.getElementById("quantity").value
+const quantity =
+Number(
+$('quantity').value
 );
 
-if(!select.value || !quantity)
+
+if(
+!food ||
+!Number.isFinite(quantity) ||
+quantity <= 0
+){
+
+showMessage(
+'Elige un alimento y una cantidad válida.',
+true
+);
+
 return;
 
-
-let calories =
-parseFloat(select.value)*quantity;
-
-let name =
-select.options[select.selectedIndex].text
-.split(" (")[0];
-
-if(quantity!==1)
-name += " × "+quantity;
+}
 
 
-data.foods.push({
-name:name,
-calories:calories
+const calories =
+Math.round(
+food[2] * quantity
+);
+
+
+dayData(
+selectedDate()
+).foods.push({
+
+id:
+Date.now()
++ Math.random(),
+
+meal:
+$('mealSelect').value,
+
+name:
+food[1],
+
+quantity:
+quantity,
+
+calories:
+calories
+
 });
 
-save();
+
+saveDB();
+
+render();
+
+showMessage(
+'Alimento agregado: '
++ calories
++ ' kcal.'
+);
 
 }
 
 
-function addCustomFood(){
+function addCustom(){
 
-let name =
-document.getElementById("customName").value.trim();
+const name =
+$('customName').value.trim();
 
-let calories =
-parseFloat(
-document.getElementById("customCalories").value
+const caloriesPerPortion =
+Number(
+$('customCalories').value
 );
 
-if(!name || !calories)
+
+if(
+!name ||
+!Number.isFinite(caloriesPerPortion) ||
+caloriesPerPortion <= 0
+){
+
+showMessage(
+'Escribe el nombre y las calorías por porción.',
+true
+);
+
 return;
 
-data.foods.push({
-name:name,
-calories:calories
+}
+
+
+const quantity =
+Number(
+$('quantity').value
+) || 1;
+
+
+const calories =
+Math.round(
+caloriesPerPortion
+* quantity
+);
+
+
+dayData(
+selectedDate()
+).foods.push({
+
+id:
+Date.now()
++ Math.random(),
+
+meal:
+$('mealSelect').value,
+
+name:
+name,
+
+quantity:
+quantity,
+
+calories:
+calories
+
 });
 
-document.getElementById("customName").value="";
-document.getElementById("customCalories").value="";
 
-save();
+$('customName').value =
+'';
 
-}
-
-
-function removeFood(index){
-
-data.foods.splice(index,1);
-
-save();
-
-}
+$('customCalories').value =
+'';
 
 
-function addWater(){
+saveDB();
 
-data.water +=250;
+render();
 
-save();
-
-}
-
-
-function addSteps(){
-
-data.steps +=500;
-
-save();
-
-}
-
-
-function addGym(){
-
-data.gym +=15;
-
-save();
-
-}
-
-
-function saveWeight(){
-
-let weight =
-parseFloat(
-document.getElementById("weightInput").value
+showMessage(
+'Alimento manual agregado.'
 );
 
-if(!weight)
-return;
-
-data.weight=weight;
-
-save();
-
 }
 
 
-function saveGoal(){
+function removeItem(id){
 
-let goal =
-parseInt(
-document.getElementById("goalInput").value
+const day =
+dayData(
+selectedDate()
 );
 
-if(!goal || goal<500)
-return;
 
-data.goal=goal;
+day.foods =
+day.foods.filter(
+item =>
+String(item.id)
+!== String(id)
+);
 
-save();
+
+saveDB();
+
+render();
 
 }
+function renderMeals(items){
+
+const root =
+$('mealSections');
+
+root.innerHTML =
+'';
+
+
+MEALS.forEach(
+meal => {
+
+const foods =
+items.filter(
+item =>
+item.meal === meal
+);
+
+
+const section =
+document.createElement(
+'div'
+);
+
+section.className =
+'meal';
+
+
+let html =
+'<div class="meal-head">'
++
+'<strong>'
++ meal
++ '</strong>'
++
+'<span class="meal-total">'
++ total(foods)
++ ' kcal</span>'
++
+'</div>';
+
+
+if(foods.length === 0){
+
+html +=
+'<div class="muted" style="padding-top:8px">'
++
+'Sin alimentos.'
++
+'</div>';
+
+}else{
+
+foods.forEach(
+item => {
+
+html +=
+'<div class="item">'
++
+'<div class="item-info">'
++
+'<div class="item-name">'
++
+esc(item.name)
++
+'</div>'
++
+'<div class="item-detail">'
++
+'Cantidad: '
++ item.quantity
++ ' · '
++ Math.round(item.calories)
++ ' kcal'
++
+'</div>'
++
+'</div>'
++
+'<button type="button" class="danger" data-remove="'
++
+item.id
++
+'">'
++
+'Eliminar'
++
+'</button>'
++
+'</div>';
+
+}
+);
+
+}
+
+
+section.innerHTML =
+html;
+
+root.appendChild(
+section
+);
+
+}
+);
+
+
+root.querySelectorAll(
+'[data-remove]'
+).forEach(
+button => {
+
+button.addEventListener(
+'click',
+() =>
+removeItem(
+button.dataset.remove
+)
+);
+
+}
+);
+
+}
+
+
+function dateRange(
+end,
+count
+){
+
+const dates =
+[];
+
+const endDate =
+new Date(
+end + 'T12:00:00'
+);
+
+
+for(
+let i = count - 1;
+i >= 0;
+i--
+){
+
+const date =
+new Date(
+endDate
+);
+
+date.setDate(
+endDate.getDate() - i
+);
+
+dates.push(
+localISO(date)
+);
+
+}
+
+
+return dates;
+
+}
+
+
+function monthDates(iso){
+
+const date =
+new Date(
+iso + 'T12:00:00'
+);
+
+const year =
+date.getFullYear();
+
+const month =
+date.getMonth();
+
+const dates =
+[];
+
+const daysInMonth =
+new Date(
+year,
+month + 1,
+0
+).getDate();
+
+
+for(
+let day = 1;
+day <= daysInMonth;
+day++
+){
+
+dates.push(
+localISO(
+new Date(
+year,
+month,
+day,
+12
+)
+)
+);
+
+}
+
+
+return dates;
+
+}
+
+
+function summary(
+dates,
+label
+){
+
+const rows =
+dates.map(
+date => ({
+
+date:date,
+
+value:
+total(
+(
+db.days[date]
+||
+{foods:[]}
+).foods
+)
+
+})
+);
+
+
+const recorded =
+rows.filter(
+row =>
+row.value > 0
+);
+
+
+const sum =
+recorded.reduce(
+(current,row) =>
+current + row.value,
+0
+);
+
+
+const average =
+recorded.length
+?
+Math.round(
+sum / recorded.length
+)
+:
+0;
+
+
+const withinGoal =
+recorded.filter(
+row =>
+row.value <= db.goal
+).length;
+
+
+let html =
+
+'<h3 style="margin-top:18px">'
++
+label
++
+'</h3>'
+
++
+
+'<div class="summary-grid">'
+
++
+
+'<div class="summary-box">'
++
+'<span>Total</span>'
++
+'<b>'
++ sum
++ ' kcal</b>'
++
+'</div>'
+
++
+
+'<div class="summary-box">'
++
+'<span>Promedio diario</span>'
++
+'<b>'
++ average
++ ' kcal</b>'
++
+'</div>'
+
++
+
+'<div class="summary-box">'
++
+'<span>Días registrados</span>'
++
+'<b>'
++ recorded.length
++ '</b>'
++
+'</div>'
+
++
+
+'<div class="summary-box">'
++
+'<span>Días dentro de meta</span>'
++
+'<b>'
++ withinGoal
++ '</b>'
++
+'</div>'
+
++
+
+'</div>';
+
+
+if(
+recorded.length === 0
+){
+
+return html
++
+'<div class="empty" style="margin-top:12px">'
++
+'Todavía no hay datos en este período.'
++
+'</div>';
+
+}
+
+
+html +=
+'<div style="margin-top:12px">';
+
+
+rows.forEach(
+row => {
+
+const percent =
+Math.min(
+100,
+Math.round(
+(row.value / db.goal)
+* 100
+)
+);
+
+
+html +=
+
+'<div class="history-row">'
+
++
+
+'<span>'
++ fmtDate(row.date)
++ '</span>'
+
++
+
+'<div class="mini-progress">'
++
+'<span style="width:'
++ percent
++ '%"></span>'
++
+'</div>'
+
++
+
+'<strong>'
++ row.value
++ ' kcal</strong>'
+
++
+
+'</div>';
+
+}
+);
+
+
+html +=
+'</div>';
+
+
+return html;
+
+}
+
+
+function render(){
+
+const date =
+selectedDate();
+
+const items =
+dayData(date).foods;
+
+const daily =
+total(items);
+
+
+$('dailyTotal').textContent =
+daily;
+
+
+$('goalText').textContent =
+db.goal;
+
+
+$('goalInput').value =
+db.goal;
+
+
+$('remaining').textContent =
+Math.max(
+0,
+db.goal - daily
+);
+
+
+$('mealCount').textContent =
+MEALS.filter(
+meal =>
+items.some(
+item =>
+item.meal === meal
+)
+).length;
+
+
+const dailyPercent =
+Math.min(
+100,
+(daily / db.goal)
+* 100
+);
+
+
+$('dailyBar').style.width =
+dailyPercent + '%';
+
+
+renderMeals(
+items
+);
+
+
+let dailyHTML =
+
+'<h3 style="margin-top:18px">'
++
+'Resumen del '
++
+fmtDate(date)
++
+'</h3>';
+
+
+MEALS.forEach(
+meal => {
+
+const mealCalories =
+total(
+items.filter(
+item =>
+item.meal === meal
+)
+);
+
+
+dailyHTML +=
+
+'<div class="history-row">'
+
++
+
+'<span>'
++ meal
++ '</span>'
+
++
+
+'<div></div>'
+
++
+
+'<strong>'
++ mealCalories
++ ' kcal</strong>'
+
++
+
+'</div>';
+
+}
+);
+
+
+dailyHTML +=
+
+'<div class="history-row">'
+
++
+
+'<strong>Total</strong>'
+
++
+
+'<div></div>'
+
++
+
+'<strong>'
++ daily
++ ' kcal</strong>'
+
++
+
+'</div>';
+
+
+$('daily').innerHTML =
+dailyHTML;
+
+
+$('weekly').innerHTML =
+summary(
+dateRange(
+date,
+7
+),
+'Últimos 7 días'
+);
+
+
+$('monthly').innerHTML =
+summary(
+monthDates(date),
+'Mes seleccionado'
+);
+
+}
+
+
+function changeDay(
+amount
+){
+
+const date =
+new Date(
+selectedDate()
++ 'T12:00:00'
+);
+
+
+date.setDate(
+date.getDate()
++ amount
+);
+
+
+$('selectedDate').value =
+localISO(date);
 
 
 render();
+
+}
+
+
+/* FECHA INICIAL */
+
+$('selectedDate').value =
+localISO();
+
+
+/* CARGAR ALIMENTOS */
+
+initFoods();
+
+updateFoodPreview();
+
+render();
+
+
+/* BOTÓN AGREGAR COMIDA */
+
+$('addFood').addEventListener(
+'click',
+addFood
+);
+
+
+/* ALIMENTO Y CANTIDAD */
+
+$('foodSelect').addEventListener(
+'change',
+updateFoodPreview
+);
+
+
+$('quantity').addEventListener(
+'input',
+updateFoodPreview
+);
+
+
+/* ALIMENTO MANUAL */
+
+$('addCustom').addEventListener(
+'click',
+addCustom
+);
+
+
+/* CAMBIO DE FECHA */
+
+$('selectedDate').addEventListener(
+'change',
+render
+);
+
+
+$('prevDay').addEventListener(
+'click',
+() =>
+changeDay(-1)
+);
+
+
+$('nextDay').addEventListener(
+'click',
+() =>
+changeDay(1)
+);
+
+
+/* GUARDAR META */
+
+$('saveGoal').addEventListener(
+'click',
+() => {
+
+const goal =
+Number(
+$('goalInput').value
+);
+
+
+if(
+!Number.isFinite(goal)
+||
+goal < 500
+||
+goal > 10000
+){
+
+showMessage(
+'La meta debe estar entre 500 y 10.000 kcal.',
+true
+);
+
+return;
+
+}
+
+
+db.goal =
+Math.round(goal);
+
+
+saveDB();
+
+render();
+
+
+showMessage(
+'Meta guardada.'
+);
+
+}
+);
+
+
+/* DIARIO - SEMANAL - MENSUAL */
+
+document.querySelectorAll(
+'.tab'
+).forEach(
+button => {
+
+button.addEventListener(
+'click',
+() => {
+
+document.querySelectorAll(
+'.tab'
+).forEach(
+tab => {
+
+tab.classList.toggle(
+'active',
+tab === button
+);
+
+}
+);
+
+
+document.querySelectorAll(
+'.panel'
+).forEach(
+panel => {
+
+panel.classList.toggle(
+'active',
+panel.id === button.dataset.tab
+);
+
+}
+);
+
+}
+);
+
+}
+);
 
 </script>
 
 </body>
 </html>
- 
