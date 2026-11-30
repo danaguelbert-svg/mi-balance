@@ -1,0 +1,11 @@
+{
+  "name": "Mi Balance",
+  "short_name": "Mi Balance",
+  "description": "Mi Balance - alimentación, agua, actividad y peso",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3fb",
+  "theme_color": "#7357d9",
+  "orientation": "portrait-primary"
+}
